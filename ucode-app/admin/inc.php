@@ -41,16 +41,20 @@ function admin_head(string $active, string $title): void
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($title) ?> — <?= e($company) ?> Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
   <style>
     .ad-nav-item { display:flex; align-items:center; }
     .ad-nav-badge { margin-left:auto; background:#ef4444; color:#fff; font-size:11px; font-weight:800; min-width:19px; height:19px; padding:0 5px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; line-height:1; box-shadow:0 2px 6px rgba(239,68,68,.45); }
     .ad-nav-badge[hidden] { display:none; }
-    .ad-nav-group-toggle { width:100%; border:0; background:transparent; cursor:pointer; font:inherit; font-size:14.5px; font-weight:500; text-align:left; color:#4a4f57; }
-    .ad-nav-group-toggle.open { color:var(--ad-blue); background:#f4f7ff; font-weight:700; }
+    .ad-nav-group-toggle { width:100%; border:0; background:transparent; cursor:pointer; font:inherit; font-size:14.5px; font-weight:600; text-align:left; color:var(--ad-sidebar-text); }
+    .ad-nav-group-toggle:hover { background:rgba(255,255,255,.06); color:#e7eaf3; }
+    .ad-nav-group-toggle.open { color:#fff; background:rgba(255,255,255,.05); font-weight:700; }
     .ad-nav-caret { margin-left:auto; width:16px !important; height:16px !important; transition:transform .22s ease; flex-shrink:0; }
     .ad-nav-group-toggle.open .ad-nav-caret { transform:rotate(180deg); }
-    .ad-nav-sub { display:flex; flex-direction:column; gap:4px; overflow:hidden; max-height:0; opacity:0; transition:max-height .28s ease, opacity .2s ease; padding-left:12px; margin-left:9px; border-left:2px solid #eef1f5; }
+    .ad-nav-sub { display:flex; flex-direction:column; gap:3px; overflow:hidden; max-height:0; opacity:0; transition:max-height .28s ease, opacity .2s ease; padding-left:12px; margin-left:11px; border-left:2px solid rgba(255,255,255,.10); }
     .ad-nav-sub.open { max-height:440px; opacity:1; margin-top:4px; }
     .ad-nav-subitem { font-size:14px; }
   </style>

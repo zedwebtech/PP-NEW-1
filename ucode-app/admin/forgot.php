@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 . '<div style="border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px;padding:22px;">'
                 . '<p style="margin:0 0 12px;">A recovery request was made for your ' . e($company) . ' admin account.</p>'
                 . '<p style="margin:0 0 16px;color:#475569;">Click below to set a new <b>username</b> and <b>password</b>.</p>'
-                . '<p style="margin:0 0 18px;"><a href="' . $safeUrl . '" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold;">Reset username &amp; password</a></p>'
+                . '<p style="margin:0 0 18px;"><a href="' . $safeUrl . '" style="display:inline-block;background:#4f46e5;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold;">Reset username &amp; password</a></p>'
                 . '<p style="margin:0;color:#94a3b8;font-size:12.5px;">This link expires in 1 hour and can be used once. If you did not request this, you can safely ignore this email.</p>'
                 . '</div></div>';
 
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
   </main>
   <style>
-    .ad-forgot-row a { color:#2563eb; text-decoration:none; font-weight:600; font-size:13.5px; }
+    .ad-forgot-row a { color:#4f46e5; text-decoration:none; font-weight:600; font-size:13.5px; }
     .ad-forgot-row a:hover { text-decoration:underline; }
   </style>
 </body>

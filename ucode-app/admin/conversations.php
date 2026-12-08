@@ -61,7 +61,7 @@ $flash = take_flash();
 
 <style>
   .ad-th-check, .ad-td-check { width:38px; text-align:center; padding-right:0; }
-  .chk-row, #chk-all { width:16px; height:16px; cursor:pointer; accent-color:#2563eb; }
+  .chk-row, #chk-all { width:16px; height:16px; cursor:pointer; accent-color:#4f46e5; }
   .ad-action-cell { display:flex; align-items:center; gap:8px; justify-content:flex-end; }
   .ad-tool-danger { color:#b91c1c; border-color:#fecaca !important; }
   .ad-tool-danger:not(:disabled):hover { background:#fee2e2; }

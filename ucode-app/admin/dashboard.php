@@ -68,26 +68,26 @@ $hello = $hour < 12 ? 'Good morning' : ($hour < 18 ? 'Good afternoon' : 'Good ev
 admin_head('dashboard', 'Dashboard');
 ?>
 <style>
-  .dash-wrap { --d-blue:#2563eb; --d-ink:#0f172a; }
+  .dash-wrap { --d-blue:#4f46e5; --d-ink:#0f172a; }
   .dash-hero { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
   .dash-hero h1 { margin:0 0 4px; font-size:26px; font-weight:800; color:var(--d-ink); letter-spacing:-0.02em; }
   .dash-hero p { margin:0; color:#64748b; font-size:14px; }
   .dash-date { background:#fff; border:1px solid #e6e9ef; border-radius:12px; padding:10px 16px; font-size:13px; font-weight:700; color:#334155; box-shadow:0 2px 8px rgba(15,23,42,.04); }
 
   .dash-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px; }
-  .dash-kpi { position:relative; border-radius:18px; padding:20px; color:#fff; overflow:hidden; box-shadow:0 10px 26px rgba(15,23,42,.14); }
-  .dash-kpi .k-ico { width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,.22); display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
-  .dash-kpi .k-num { font-size:34px; font-weight:800; line-height:1; letter-spacing:-0.02em; }
-  .dash-kpi .k-lab { margin-top:6px; font-size:13px; font-weight:600; opacity:.92; }
-  .dash-kpi .k-sub { position:absolute; top:18px; right:18px; font-size:12px; font-weight:700; background:rgba(255,255,255,.2); padding:3px 9px; border-radius:20px; }
-  a.dash-kpi { text-decoration:none; cursor:pointer; transition:transform .18s cubic-bezier(.16,1,.3,1), box-shadow .18s ease; }
-  a.dash-kpi:hover { transform:translateY(-4px); box-shadow:0 16px 34px rgba(15,23,42,.22); }
-  a.dash-kpi .k-go { position:absolute; bottom:16px; right:16px; opacity:0; transform:translateX(-4px); transition:opacity .18s ease, transform .18s ease; }
-  a.dash-kpi:hover .k-go { opacity:.9; transform:translateX(0); }
-  .k-blue   { background:linear-gradient(135deg,#3b82f6,#1d4ed8); }
-  .k-green  { background:linear-gradient(135deg,#22c55e,#15803d); }
-  .k-orange { background:linear-gradient(135deg,#fb923c,#ea580c); }
-  .k-purple { background:linear-gradient(135deg,#a78bfa,#6d28d9); }
+  .dash-kpi { position:relative; background:#fff; border:1px solid #e9ecf4; border-radius:18px; padding:20px; color:var(--d-ink); overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.05); }
+  .dash-kpi .k-ico { width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+  .dash-kpi .k-num { font-size:32px; font-weight:800; line-height:1; letter-spacing:-0.03em; color:var(--d-ink); }
+  .dash-kpi .k-lab { margin-top:6px; font-size:13px; font-weight:600; color:#64748b; }
+  .dash-kpi .k-sub { position:absolute; top:18px; right:18px; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:20px; }
+  a.dash-kpi { text-decoration:none; cursor:pointer; transition:transform .18s cubic-bezier(.16,1,.3,1), box-shadow .18s ease, border-color .18s ease; }
+  a.dash-kpi:hover { transform:translateY(-4px); box-shadow:0 16px 34px rgba(15,23,42,.12); border-color:#dde2ee; }
+  a.dash-kpi .k-go { position:absolute; bottom:16px; right:16px; opacity:0; transform:translateX(-4px); transition:opacity .18s ease, transform .18s ease; stroke:#cbd5e1; }
+  a.dash-kpi:hover .k-go { opacity:1; transform:translateX(0); }
+  .k-blue   .k-ico { background:linear-gradient(135deg,#6366f1,#4f46e5); } .k-blue   .k-sub { background:#eef0ff; color:#4f46e5; }
+  .k-green  .k-ico { background:linear-gradient(135deg,#34d399,#059669); } .k-green  .k-sub { background:#e7f7ee; color:#059669; }
+  .k-orange .k-ico { background:linear-gradient(135deg,#fbbf24,#ea580c); } .k-orange .k-sub { background:#fff1e4; color:#ea580c; }
+  .k-purple .k-ico { background:linear-gradient(135deg,#c084fc,#7c3aed); } .k-purple .k-sub { background:#f6ecff; color:#7c3aed; }
 
   .dash-grid { display:grid; grid-template-columns:1.6fr 1fr; gap:16px; margin-bottom:20px; }
   .dash-grid-2 { display:grid; grid-template-columns:1fr 1.3fr; gap:16px; }
@@ -99,7 +99,7 @@ admin_head('dashboard', 'Dashboard');
   .dash-bars { display:flex; align-items:flex-end; gap:10px; height:170px; padding-top:10px; }
   .dash-bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; }
   .dash-bar-track { flex:1; width:100%; display:flex; align-items:flex-end; }
-  .dash-bar { width:100%; border-radius:8px 8px 4px 4px; background:linear-gradient(180deg,#60a5fa,#2563eb); min-height:4px; transition:height .5s cubic-bezier(.16,1,.3,1); position:relative; }
+  .dash-bar { width:100%; border-radius:8px 8px 4px 4px; background:linear-gradient(180deg,#60a5fa,#4f46e5); min-height:4px; transition:height .5s cubic-bezier(.16,1,.3,1); position:relative; }
   .dash-bar span { position:absolute; top:-20px; left:0; right:0; text-align:center; font-size:11px; font-weight:800; color:#1e40af; }
   .dash-bar-lab { font-size:11px; font-weight:700; color:#94a3b8; }
 
@@ -196,11 +196,11 @@ admin_head('dashboard', 'Dashboard');
       <h3>Status breakdown</h3>
       <p class="p-sub">Across <?= $total ?> chats</p>
       <div class="dash-donut-row">
-        <div class="dash-donut" style="background:<?= $total ? "conic-gradient(#2563eb 0 {$seg1}deg,#ea580c {$seg1}deg {$seg2}deg,#cbd5e1 {$seg2}deg 360deg)" : '#eef1f6' ?>;">
+        <div class="dash-donut" style="background:<?= $total ? "conic-gradient(#4f46e5 0 {$seg1}deg,#ea580c {$seg1}deg {$seg2}deg,#cbd5e1 {$seg2}deg 360deg)" : '#eef1f6' ?>;">
           <div class="dash-donut-c"><b><?= $total ?></b><small>chats</small></div>
         </div>
         <div class="dash-legend">
-          <div class="dash-leg"><i style="background:#2563eb;"></i> Open <b><?= $openNonCb ?></b></div>
+          <div class="dash-leg"><i style="background:#4f46e5;"></i> Open <b><?= $openNonCb ?></b></div>
           <div class="dash-leg"><i style="background:#ea580c;"></i> Callback <b><?= $callbackOpen ?></b></div>
           <div class="dash-leg"><i style="background:#cbd5e1;"></i> Closed <b><?= $closed ?></b></div>
         </div>

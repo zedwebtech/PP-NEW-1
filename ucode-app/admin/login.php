@@ -50,7 +50,7 @@ $company = setting('company_name', 'U code');
     .ad-eye { position:absolute; top:50%; right:8px; transform:translateY(-50%); background:transparent; border:0; padding:6px; cursor:pointer; color:#94a3b8; display:flex; }
     .ad-eye:hover { color:#334155; }
     .ad-forgot-row { text-align:center; margin-top:14px; font-size:13.5px; }
-    .ad-forgot-row a { color:#2563eb; text-decoration:none; font-weight:600; }
+    .ad-forgot-row a { color:#4f46e5; text-decoration:none; font-weight:600; }
     .ad-forgot-row a:hover { text-decoration:underline; }
   </style>
   <script>

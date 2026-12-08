@@ -101,7 +101,7 @@ admin_head('password', 'Change Password');
   .pw-wrap { display:flex; justify-content:center; padding:10px 0 40px; }
   .pw-card { width:100%; max-width:480px; background:#fff; border:1px solid #e9ecf2; border-radius:20px; padding:30px 30px 34px; box-shadow:0 14px 40px rgba(15,23,42,.08); }
   .pw-head { display:flex; gap:16px; align-items:flex-start; margin-bottom:22px; }
-  .pw-icon { width:52px; height:52px; border-radius:15px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 8px 20px rgba(37,99,235,.35); }
+  .pw-icon { width:52px; height:52px; border-radius:15px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 8px 20px rgba(79,70,229,.35); }
   .pw-head h1 { margin:0 0 3px; font-size:22px; font-weight:800; color:#0f172a; letter-spacing:-0.01em; }
   .pw-head p { margin:0; font-size:13px; color:#64748b; line-height:1.5; }
   .pw-banner { display:flex; gap:10px; align-items:center; padding:12px 14px; border-radius:12px; font-size:13.5px; font-weight:600; margin-bottom:16px; }
@@ -112,11 +112,11 @@ admin_head('password', 'Change Password');
   .pw-field label { display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px; letter-spacing:.01em; }
   .ad-pass-wrap { position:relative; }
   .ad-pass-wrap input { width:100%; box-sizing:border-box; padding:12px 44px 12px 14px; border:1px solid #e2e8f0; border-radius:11px; font-size:14px; background:#f8fafc; transition:border-color .15s ease, box-shadow .15s ease, background .15s ease; }
-  .ad-pass-wrap input:focus { outline:none; border-color:#2563eb; background:#fff; box-shadow:0 0 0 3px rgba(37,99,235,.12); }
+  .ad-pass-wrap input:focus { outline:none; border-color:#4f46e5; background:#fff; box-shadow:0 0 0 3px rgba(79,70,229,.12); }
   .ad-eye { position:absolute; top:50%; right:8px; transform:translateY(-50%); background:transparent; border:0; padding:6px; cursor:pointer; color:#94a3b8; display:flex; border-radius:8px; }
-  .ad-eye:hover { color:#2563eb; background:#eef2ff; }
-  .pw-submit { margin-top:6px; padding:13px 20px; border:0; border-radius:12px; font-size:15px; font-weight:800; color:#fff; cursor:pointer; background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 10px 24px rgba(37,99,235,.30); transition:transform .16s ease, box-shadow .16s ease; }
-  .pw-submit:hover { transform:translateY(-2px); box-shadow:0 16px 32px rgba(37,99,235,.38); }
+  .ad-eye:hover { color:#4f46e5; background:#eef2ff; }
+  .pw-submit { margin-top:6px; padding:13px 20px; border:0; border-radius:12px; font-size:15px; font-weight:800; color:#fff; cursor:pointer; background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 10px 24px rgba(79,70,229,.30); transition:transform .16s ease, box-shadow .16s ease; }
+  .pw-submit:hover { transform:translateY(-2px); box-shadow:0 16px 32px rgba(79,70,229,.38); }
 </style>
 <script>
   document.querySelectorAll('.ad-eye').forEach(function (btn) {
