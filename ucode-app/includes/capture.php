@@ -85,34 +85,36 @@ function device_location_rows(array $c): array
 
 function _em_row(string $k, string $v): string
 {
-    return '<tr><td style="padding:4px 0;color:#64748b;font-size:12px;vertical-align:top;">' . e($k)
-        . '</td><td style="padding:4px 0 4px 10px;text-align:right;font-weight:bold;color:#0f172a;font-size:12px;word-break:break-word;">' . e($v) . '</td></tr>';
+    return '<tr>'
+        . '<td style="padding:7px 0;color:#64748b;font-size:13px;vertical-align:top;white-space:nowrap;">' . e($k) . '</td>'
+        . '<td style="padding:7px 0 7px 18px;text-align:right;font-weight:bold;color:#0f172a;font-size:13px;word-break:break-word;">' . e($v) . '</td>'
+        . '</tr>';
 }
 
-// Compact two-column HTML email: customer details on the left, device/location on the right.
+// Simple single-column HTML email: all details stacked one below the other.
+// Customer block first, then Device & location — no side-by-side columns.
 function notification_email_html(string $title, array $customer, array $rows, ?string $note = null): string
 {
-    $colTable = function (array $data): string {
+    $section = function (string $heading, array $data): string {
         $t = '';
-        foreach ($data as $k => $v) { if ($v === '' || $v === null) continue; $t .= _em_row((string)$k, (string)$v); }
-        return '<table role="presentation" width="100%" style="border-collapse:collapse;">' . $t . '</table>';
+        foreach ($data as $k => $v) {
+            if ($v === '' || $v === null) continue;
+            $t .= _em_row((string)$k, (string)$v);
+        }
+        if ($t === '') return '';
+        return '<div style="padding:18px 22px;border-top:1px solid #eef1f5;">'
+            . '<div style="font-size:11px;font-weight:bold;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;">' . $heading . '</div>'
+            . '<table role="presentation" width="100%" style="border-collapse:collapse;">' . $t . '</table>'
+            . '</div>';
     };
 
-    $noteHtml = $note ? '<div style="padding:10px 20px;background:#f8fafc;color:#64748b;font-size:12px;border-bottom:1px solid #eef1f5;">' . e($note) . '</div>' : '';
+    $noteHtml = $note ? '<div style="padding:10px 22px;background:#f8fafc;color:#64748b;font-size:12px;border-bottom:1px solid #eef1f5;">' . e($note) . '</div>' : '';
 
-    return '<div style="max-width:640px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">'
-        . '<div style="background:#0f172a;color:#ffffff;padding:14px 20px;font-size:16px;font-weight:bold;">' . e($title) . '</div>'
+    return '<div style="max-width:520px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">'
+        . '<div style="background:#0f172a;color:#ffffff;padding:14px 22px;font-size:16px;font-weight:bold;">' . e($title) . '</div>'
         . $noteHtml
-        . '<table role="presentation" width="100%" style="border-collapse:collapse;"><tr>'
-        . '<td valign="top" style="width:50%;padding:16px 20px;border-right:1px solid #eef1f5;">'
-        .   '<div style="font-size:11px;font-weight:bold;letter-spacing:0.05em;color:#94a3b8;text-transform:uppercase;margin-bottom:8px;">Customer</div>'
-        .   $colTable($customer)
-        . '</td>'
-        . '<td valign="top" style="width:50%;padding:16px 20px;">'
-        .   '<div style="font-size:11px;font-weight:bold;letter-spacing:0.05em;color:#94a3b8;text-transform:uppercase;margin-bottom:8px;">&#128421; Device &amp; location</div>'
-        .   $colTable($rows)
-        . '</td>'
-        . '</tr></table>'
+        . $section('Customer', $customer)
+        . $section('&#128421; Device &amp; location', $rows)
         . '</div>';
 }
 
