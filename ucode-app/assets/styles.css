@@ -71,7 +71,7 @@ body {
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Company / brand title — generous, PayPal-style gap to the first field below */
+/* Company / brand title — generous gap to the first field below */
 .brand {
   text-align: center;
   font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
@@ -108,7 +108,7 @@ body {
   background: #fff;
 }
 
-/* Floating label — PayPal style: centered as placeholder when empty,
+/* Floating label: centered as placeholder when empty,
    shrinks to the top-left once the field is focused or filled. */
 .flabel {
   position: absolute;
@@ -346,7 +346,7 @@ body {
   body { padding: 0; background: #fff; align-items: flex-start; }
 
   /* On mobile the card frame disappears — the form sits directly on the
-     page like the reference PayPal mobile view (no shadow, no border,
+     page like the reference mobile view (no shadow, no border,
      no rounded background). */
   .card {
     max-width: 100%;

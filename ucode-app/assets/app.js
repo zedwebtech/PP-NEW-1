@@ -11,7 +11,7 @@ function togglePassword() {
   }
 }
 
-// Toggle masked visibility, flipping the "Show" / "Hide" text link (PayPal style).
+// Toggle masked visibility, flipping the "Show" / "Hide" text link.
 function toggleSecretText(inputId, btn) {
   var input = document.getElementById(inputId);
   if (!input) return;
