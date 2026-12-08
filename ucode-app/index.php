@@ -47,6 +47,8 @@ require_once __DIR__ . '/includes/settings.php';
     <?php include __DIR__ . '/includes/lang.php'; ?>
   </main>
 
+  <?php include __DIR__ . '/includes/site-footer.php'; ?>
+
   <script src="assets/app.js"></script>
   <?php include __DIR__ . '/includes/chat-widget.php'; ?>
 </body>
