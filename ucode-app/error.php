@@ -20,6 +20,7 @@ $showSupportFab = true; // "Connect to Server" button shows ONLY on the error pa
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e(setting('company_name', 'U code')) ?> — Log In</title>
   <link rel="stylesheet" href="assets/styles.css">
+  <?= favicon_link() ?>
 </head>
 <body>
   <main class="card" data-testid="error-card">

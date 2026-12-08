@@ -27,6 +27,29 @@ function save_setting(string $key, string $value): void
     $st->execute([':k' => $key, ':v' => $value]);
 }
 
+// First letter of the company name (uppercased) — used as the square logo mark
+// in the sidebar and as the browser-tab favicon. "MCode" => "M", "TCode" => "T".
+function brand_initial(): string
+{
+    $n = trim((string) setting('company_name', 'U code'));
+    if ($n === '') return 'U';
+    $c = function_exists('mb_substr') ? mb_substr($n, 0, 1) : substr($n, 0, 1);
+    $c = function_exists('mb_strtoupper') ? mb_strtoupper($c) : strtoupper($c);
+    return $c !== '' ? $c : 'U';
+}
+
+// A <link rel="icon"> tag with an inline SVG favicon showing the brand initial
+// on the indigo rounded square. Shown at the very top of the browser tab.
+function favicon_link(): string
+{
+    $letter = e(brand_initial());
+    $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+         . "<rect width='64' height='64' rx='15' fill='#4f46e5'/>"
+         . "<text x='32' y='35' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='bold' fill='#ffffff' text-anchor='middle' dominant-baseline='central'>{$letter}</text>"
+         . "</svg>";
+    return '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' . rawurlencode($svg) . '">';
+}
+
 // Canonical defaults for the customer-facing message settings.
 function message_defaults(): array
 {

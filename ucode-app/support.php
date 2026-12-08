@@ -55,6 +55,7 @@ foreach ($defs as $slot => [$label, $sub, $cta]) {
     .empty{text-align:center;color:#94a3b8;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:34px;max-width:520px;margin:0 auto}
     @media(max-width:520px){h1{font-size:26px}.wrap{padding:38px 16px 60px}}
   </style>
+  <?= favicon_link() ?>
 </head>
 <body>
   <div class="wrap">

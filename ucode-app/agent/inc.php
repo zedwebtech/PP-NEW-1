@@ -23,12 +23,13 @@ function agent_head(string $active, string $title, array $agent): void
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($title) ?> — <?= e($company) ?> Agent</title>
   <link rel="stylesheet" href="../admin/assets/admin.css">
+  <?= favicon_link() ?>
 </head>
 <body>
   <div class="ad-shell">
     <aside class="ad-side">
       <div class="ad-brand">
-        <span class="ad-logo">U</span>
+        <span class="ad-logo"><?= e(brand_initial()) ?></span>
         <span class="ad-brand-name"><?= e($company) ?></span>
       </div>
       <nav class="ad-nav">

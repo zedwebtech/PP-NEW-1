@@ -77,10 +77,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $reset) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reset password — <?= e($company) ?></title>
   <link rel="stylesheet" href="assets/admin.css">
+  <?= favicon_link() ?>
 </head>
 <body class="ad-login-body">
   <main class="ad-login-card" data-testid="admin-reset-card">
-    <div class="ad-login-brand" style="justify-content:center;"><span class="ad-logo">U</span></div>
+    <div class="ad-login-brand" style="justify-content:center;"><span class="ad-logo"><?= e(brand_initial()) ?></span></div>
     <h1 style="text-align:center;">Set username &amp; password</h1>
 
     <?php if ($success): ?>

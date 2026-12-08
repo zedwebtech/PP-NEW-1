@@ -12,6 +12,7 @@ $initial = strtoupper(substr($identifier, 0, 1));
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e(setting('company_name', 'U code')) ?> — Dashboard</title>
   <link rel="stylesheet" href="assets/styles.css">
+  <?= favicon_link() ?>
 </head>
 <body>
   <main class="card dash-card" data-testid="dashboard-card">

@@ -23,10 +23,11 @@ $company = setting('company_name', 'U code');
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agent Login — <?= e($company) ?></title>
   <link rel="stylesheet" href="../admin/assets/admin.css">
+  <?= favicon_link() ?>
 </head>
 <body class="ad-login-body">
   <main class="ad-login-card" data-testid="agent-login-card">
-    <div class="ad-login-brand"><span class="ad-logo">U</span> <?= e($company) ?> — Agent</div>
+    <div class="ad-login-brand"><span class="ad-logo"><?= e(brand_initial()) ?></span> <?= e($company) ?> — Agent</div>
     <h1>Agent sign in</h1>
     <?php if ($error): ?><div class="ad-alert" data-testid="agent-login-error"><?= e($error) ?></div><?php endif; ?>
     <form method="post" data-testid="agent-login-form">

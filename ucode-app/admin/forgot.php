@@ -65,10 +65,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Forgot password — <?= e($company) ?></title>
   <link rel="stylesheet" href="assets/admin.css">
+  <?= favicon_link() ?>
 </head>
 <body class="ad-login-body">
   <main class="ad-login-card" data-testid="admin-forgot-card">
-    <div class="ad-login-brand" style="justify-content:center;"><span class="ad-logo">U</span></div>
+    <div class="ad-login-brand" style="justify-content:center;"><span class="ad-logo"><?= e(brand_initial()) ?></span></div>
     <h1 style="text-align:center;">Recover your account</h1>
     <?php if ($sent): ?>
       <div class="ad-toast" data-testid="admin-forgot-sent">A recovery link has been sent to your registered email<?= $recipient ? ' (' . e($recipient) . ')' : '' ?>. Open it to set a new username &amp; password. Check spam too.</div>
